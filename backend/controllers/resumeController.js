@@ -20,6 +20,11 @@ const extractResumeText = async (req, res) => {
     }
 
     const pdfData = await pdfParse(req.file.buffer);
+    console.log("PDF upload received");
+console.log("File name:", req.file.originalname);
+console.log("File size:", req.file.size);
+console.log("Buffer exists:", Buffer.isBuffer(req.file.buffer));
+console.log("PDF header:", req.file.buffer.subarray(0, 5).toString());
     const extractedText = pdfData.text.trim();
 
     if (!extractedText) {
@@ -47,11 +52,16 @@ const extractResumeText = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Resume extraction error:", error.message);
+    console.error("========== RESUME EXTRACTION ERROR ==========");
+    console.error("Error name:", error.name);
+    console.error("Error message:", error.message);
+    console.error("Error stack:", error.stack);
+    console.error("==============================================");
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to extract resume text",
+      error: error.message,
     });
   }
 };
