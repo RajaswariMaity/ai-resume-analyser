@@ -16,13 +16,13 @@ const generateResume = async (req, res) => {
       });
     }
 
-    // Validate personal details
-const { name, email, phone, location } = resume.personal;
+//     // Validate personal details
+// const { name, email, phone, location } = resume.personal;
 
-if (!name.trim() || !email.trim() || !phone.trim() || !location.trim()) {
-  setError("Please fill in all required personal details.");
-  return;
-}
+// if (!name.trim() || !email.trim() || !phone.trim() || !location.trim()) {
+//   setError("Please fill in all required personal details.");
+//   return;
+// }
 
     const generatedResume = await buildResume(
       resumeText,
